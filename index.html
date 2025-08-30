@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Input Portal</title>
+</head>
+<body>
+  <h1>Send Text to Workflow</h1>
+  <textarea id="userInput" rows="5" cols="50" placeholder="Type here..."></textarea><br>
+  <button onclick="sendText()">Send</button>
+
+  <script>
+    async function sendText() {
+      const input = document.getElementById("userInput").value;
+
+      // Change this to your n8n webhook endpoint
+      const webhookUrl = "http://localhost:5678/webhook/my-input";
+
+      try {
+        const response = await fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: input })
+        });
+
+        if (response.ok) {
+          alert("Sent successfully!");
+        } else {
+          alert("Error sending text.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Failed to reach workflow.");
+      }
+    }
+  </script>
+</body>
+</html>
